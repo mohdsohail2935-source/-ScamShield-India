@@ -53,6 +53,7 @@ private fun MedVerseApp() {
     var selectedMedicine by remember { mutableStateOf<Medicine?>(null) }
     var firstDrug by remember { mutableStateOf("") }
     var secondDrug by remember { mutableStateOf("") }
+    var interactionMessage by remember { mutableStateOf("") }
     var reminderText by remember { mutableStateOf("") }
     var reminders by remember { mutableStateOf(listOf<String>()) }
     var glossaryQuery by remember { mutableStateOf("") }
@@ -115,7 +116,8 @@ private fun MedVerseApp() {
                     Text("Enter two medicine names to prepare a question for your pharmacist or doctor.")
                     OutlinedTextField(firstDrug, { firstDrug = it }, Modifier.fillMaxWidth(), label = { Text("Medicine 1") }, singleLine = true)
                     OutlinedTextField(secondDrug, { secondDrug = it }, Modifier.fillMaxWidth(), label = { Text("Medicine 2") }, singleLine = true)
-                    Button(onClick = { }, enabled = firstDrug.isNotBlank() && secondDrug.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Review combination") }
+                    Button(onClick = { interactionMessage = "No verified interaction database is connected yet. Please ask a pharmacist or prescriber to review $firstDrug and $secondDrug." }, enabled = firstDrug.isNotBlank() && secondDrug.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Prepare safety note") }
+                    if (interactionMessage.isNotBlank()) Text(interactionMessage, color = Teal)
                     Notice("A verified interaction database is not connected in this first version. MedVerse cannot determine whether this combination is safe. Do not start, stop or combine medicines based on this screen. Ask a pharmacist or prescriber.")
                 }
                 "Reminders" -> {
